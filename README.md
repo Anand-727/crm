@@ -1,18 +1,23 @@
-# Personal CRM — Setup
+# Personal CRM
 
-## For building the project with Claude Code
+A local-first sales CRM built with Vite, React, TypeScript, Express, and SQLite. Runs completely on your machine with no accounts or internet required.
 
-1. Install Claude Code and login as described [here](https://code.claude.com/docs/en/quickstart#step-1-install-claude-code)
-2. Start Claude with `claude --permission-mode auto`
-3. Enter: `Build the entire project; only stop when success criteria are met and the product is running`
+## Quick Start
 
-## For building with Codex, Cursor or Antigravity
+1. Install dependencies (first time only):
+   ```bash
+   npm install
+   ```
+2. Start the app:
+   ```bash
+   npm start
+   ```
+3. Open [http://localhost:5173](http://localhost:5173) in your browser.
 
-1. Exactly the same instructions, but substitute your favorite Coding Agent!
+On first launch, Personal CRM creates `crm.sqlite` in the project root and pre-populates it with realistic sample organizations, contacts, deals, and activities.
 
-## For building with Pi and Open-Source models
+## Running Tests
 
-Open a terminal and run:
-`git checkout pi`
-
-This README should be updated automatically; follow the new instructions
+```bash
+npm test
+```

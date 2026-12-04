@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-blue: #209dd7;
+  --color-brand-blue-dark: #1882b4;
+  --color-brand-amber: #ecad0a;
+  --color-brand-amber-dark: #c99106;
+  --color-brand-purple: #753991;
+  --color-brand-purple-dark: #5e2c75;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: #f4f1ea;
+  color: #0f172a;
+}
+
+h1, h2, h3, .font-display {
+  font-family: "Space Grotesk", "Plus Jakarta Sans", -apple-system, sans-serif;
+}
+
+/* Tactile neo-print card & button utilities */
+.quirky-card {
+  background-color: #ffffff;
+  border: 2px solid #0f172a;
+  border-radius: 0.75rem;
+  box-shadow: 4px 4px 0px #0f172a;
+}
+
+.quirky-card-sm {
+  background-color: #ffffff;
+  border: 2px solid #0f172a;
+  border-radius: 0.625rem;
+  box-shadow: 3px 3px 0px #0f172a;
+}
+
+.quirky-btn-primary {
+  background-color: #209dd7;
+  color: #ffffff;
+  border: 2px solid #0f172a;
+  box-shadow: 3px 3px 0px #0f172a;
+  transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+}
+
+.quirky-btn-primary:hover:not(:disabled) {
+  background-color: #1882b4;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px #0f172a;
+}
+
+.quirky-btn-primary:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0px 0px 0px #0f172a;
+}
+
+.quirky-btn-secondary {
+  background-color: #ffffff;
+  color: #0f172a;
+  border: 2px solid #0f172a;
+  box-shadow: 2px 2px 0px #0f172a;
+  transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+}
+
+.quirky-btn-secondary:hover:not(:disabled) {
+  background-color: #f8fafc;
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px #0f172a;
+}
+
+.quirky-btn-secondary:active:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: 0px 0px 0px #0f172a;
+}
+
+.quirky-btn-amber {
+  background-color: #ecad0a;
+  color: #0f172a;
+  border: 2px solid #0f172a;
+  box-shadow: 3px 3px 0px #0f172a;
+  transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+}
+
+.quirky-btn-amber:hover:not(:disabled) {
+  background-color: #f4b91e;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px #0f172a;
+}
+
+.quirky-btn-amber:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0px 0px 0px #0f172a;
+}
+
+@keyframes confetti-pop {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(0.9);
+  }
+  25% {
+    opacity: 1;
+    transform: translate(calc(var(--tx) * 0.45), calc(var(--ty) * -0.45)) rotate(calc(var(--rot) * 0.4)) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(0.8);
+  }
+}
+
+.confetti-piece {
+  position: absolute;
+  animation: confetti-pop 1.5s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes gentle-wiggle {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+.hover-wiggle:hover {
+  animation: gentle-wiggle 0.35s ease-in-out;
+}
+
+/* Subtle custom scrollbars for overflow containers */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
