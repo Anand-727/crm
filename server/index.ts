@@ -7,6 +7,11 @@ import { seedDatabase } from './seed.js';
 import { createApp } from './app.js';
 
 async function startServer() {
+  const envPath = path.resolve(process.cwd(), '.env');
+  if (fs.existsSync(envPath)) {
+    process.loadEnvFile(envPath);
+  }
+
   const db = createDatabase();
   const seeded = seedDatabase(db);
   if (seeded) {

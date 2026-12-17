@@ -188,6 +188,19 @@ export function DashboardPage() {
     }
   }
 
+  async function rescheduleTask(task: Activity, days: number) {
+    const base = new Date();
+    base.setDate(base.getDate() + days);
+    const nextDate = base.toISOString().slice(0, 10);
+    try {
+      await api.updateActivity(task.id, { due_date: nextDate });
+      showToast(`Follow-up rescheduled to ${formatDate(nextDate)}`);
+      await load();
+    } catch (err) {
+      showToast((err as Error).message, 'error');
+    }
+  }
+
   const filteredTasks = useMemo(() => {
     if (!data) return [];
     switch (taskFilter) {
@@ -1079,6 +1092,26 @@ export function DashboardPage() {
                           >
                             {task.deal_name}
                           </Link>
+                        )}
+                        {!task.done && (
+                          <div className="ml-auto flex items-center gap-1">
+                            <button
+                              type="button"
+                              onClick={() => rescheduleTask(task, 1)}
+                              title="Reschedule to tomorrow"
+                              className="px-1.5 py-0.5 rounded border border-slate-300 bg-white hover:border-slate-900 text-[11px] font-semibold text-slate-700 cursor-pointer"
+                            >
+                              +1d
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => rescheduleTask(task, 7)}
+                              title="Reschedule to next week"
+                              className="px-1.5 py-0.5 rounded border border-slate-300 bg-white hover:border-slate-900 text-[11px] font-semibold text-slate-700 cursor-pointer"
+                            >
+                              +7d
+                            </button>
+                          </div>
                         )}
                       </div>
                     </div>

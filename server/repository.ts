@@ -480,7 +480,7 @@ export class CrmRepository {
       params.push(options.dealId);
     }
     if (options?.hasDueDate) {
-      clauses.push('a.due_date IS NOT NULL AND a.due_date != ""');
+      clauses.push("a.due_date IS NOT NULL AND a.due_date != ''");
     }
 
     const whereSql = clauses.length > 0 ? `WHERE ${clauses.join(' AND ')}` : '';

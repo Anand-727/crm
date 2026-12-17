@@ -81,6 +81,9 @@ const pipelineCollisionDetection: CollisionDetection = (args) => {
 function DealCardContent({ deal, isOverlay = false }: { deal: Deal; isOverlay?: boolean }) {
   const isHot = deal.stage !== 'Won' && deal.stage !== 'Lost' && deal.probability >= 75;
   const isWon = deal.stage === 'Won';
+  const today = new Date().toISOString().slice(0, 10);
+  const isOverdueClose =
+    deal.stage !== 'Won' && deal.stage !== 'Lost' && Boolean(deal.close_date) && deal.close_date! < today;
 
   return (
     <div
@@ -142,9 +145,16 @@ function DealCardContent({ deal, isOverlay = false }: { deal: Deal; isOverlay?: 
           </div>
         )}
         {deal.close_date && (
-          <div className="flex items-center gap-1.5">
-            <Calendar className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-            <span>{formatDate(deal.close_date)}</span>
+          <div className={`flex items-center justify-between gap-1.5 ${isOverdueClose ? 'text-rose-600 font-semibold' : ''}`}>
+            <div className="flex items-center gap-1.5">
+              <Calendar className={`w-3.5 h-3.5 shrink-0 ${isOverdueClose ? 'text-rose-500' : 'text-slate-400'}`} />
+              <span>{formatDate(deal.close_date)}</span>
+            </div>
+            {isOverdueClose && (
+              <span className="px-1.5 py-0.5 rounded bg-rose-100 border border-rose-300 text-rose-700 text-[10px] font-bold">
+                Overdue
+              </span>
+            )}
           </div>
         )}
       </div>
@@ -410,6 +420,34 @@ export function PipelinePage() {
     if (deal) setActiveDeal(deal);
   }
 
+  async function moveDealToStage(deal: Deal, targetStage: DealStage) {
+    if (deal.stage === targetStage) return;
+
+    const nextProb =
+      targetStage === 'Won' ? 100 : targetStage === 'Lost' ? 0 : deal.probability;
+
+    // Optimistic update
+    setDeals((prev) =>
+      prev.map((d) =>
+        d.id === deal.id ? { ...d, stage: targetStage, probability: nextProb } : d
+      )
+    );
+
+    try {
+      const updated = await api.updateDeal(deal.id, { stage: targetStage });
+      setDeals((prev) => prev.map((d) => (d.id === updated.id ? updated : d)));
+      if (targetStage === 'Won') {
+        triggerConfetti('big');
+        showToast(`Deal WON! "${deal.name}" closed!`);
+      } else {
+        showToast(`Moved "${deal.name}" to ${targetStage}`);
+      }
+    } catch (err) {
+      showToast((err as Error).message, 'error');
+      await loadData();
+    }
+  }
+
   async function handleDragEnd(event: DragEndEvent) {
     setActiveDeal(null);
     const { active, over } = event;
@@ -418,33 +456,11 @@ export function PipelinePage() {
     const draggedDeal = active.data.current?.deal as Deal | undefined;
     const targetStage = over.id as DealStage;
 
-    if (!draggedDeal || !DEAL_STAGES.includes(targetStage) || draggedDeal.stage === targetStage) {
+    if (!draggedDeal || !DEAL_STAGES.includes(targetStage)) {
       return;
     }
 
-    const nextProb =
-      targetStage === 'Won' ? 100 : targetStage === 'Lost' ? 0 : draggedDeal.probability;
-
-    // Optimistic update
-    setDeals((prev) =>
-      prev.map((d) =>
-        d.id === draggedDeal.id ? { ...d, stage: targetStage, probability: nextProb } : d
-      )
-    );
-
-    try {
-      const updated = await api.updateDeal(draggedDeal.id, { stage: targetStage });
-      setDeals((prev) => prev.map((d) => (d.id === updated.id ? updated : d)));
-      if (targetStage === 'Won') {
-        triggerConfetti('big');
-        showToast(`Deal WON! "${draggedDeal.name}" closed!`);
-      } else {
-        showToast(`Moved "${draggedDeal.name}" to ${targetStage}`);
-      }
-    } catch (err) {
-      showToast((err as Error).message, 'error');
-      await loadData();
-    }
+    await moveDealToStage(draggedDeal, targetStage);
   }
 
   async function handleCreateDeal(e: FormEvent) {

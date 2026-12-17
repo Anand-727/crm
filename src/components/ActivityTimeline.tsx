@@ -35,6 +35,10 @@ export function ActivityTimeline({
   const [dueDate, setDueDate] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [filterType, setFilterType] = useState<'all' | ActivityType>('all');
+
+  const visibleActivities =
+    filterType === 'all' ? activities : activities.filter((a) => a.type === filterType);
 
   async function submitActivity() {
     if (!description.trim()) {
@@ -192,13 +196,37 @@ export function ActivityTimeline({
         {error && <p className="text-xs font-semibold text-rose-600">{error}</p>}
       </form>
 
-      <div className="mt-5 space-y-3">
-        {activities.length === 0 ? (
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+        <div className="inline-flex items-center rounded-lg border border-slate-300 bg-[#f4f1ea] p-0.5">
+          {(['all', ...ACTIVITY_TYPES] as const).map((t) => (
+            <button
+              key={t}
+              type="button"
+              onClick={() => setFilterType(t)}
+              className={`px-2.5 py-1 rounded-md text-xs font-semibold capitalize transition-colors cursor-pointer ${
+                filterType === t
+                  ? 'bg-slate-900 text-white'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              {t}
+            </button>
+          ))}
+        </div>
+        <span className="text-xs text-slate-500">
+          Showing {visibleActivities.length} of {activities.length}
+        </span>
+      </div>
+
+      <div className="mt-3 space-y-3">
+        {visibleActivities.length === 0 ? (
           <p className="text-sm text-slate-500 py-6 text-center">
-            No activities logged yet. Add a note, call, or email above.
+            {activities.length === 0
+              ? 'No activities logged yet. Add a note, call, or email above.'
+              : `No ${filterType} activities logged yet.`}
           </p>
         ) : (
-          activities.map((activity) => {
+          visibleActivities.map((activity) => {
             const overdue = isOverdue(activity.due_date, activity.done);
             const dueToday = isDueToday(activity.due_date, activity.done);
             return (

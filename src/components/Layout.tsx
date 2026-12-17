@@ -7,11 +7,13 @@ import {
   Kanban,
   LayoutDashboard,
   LogOut,
+  Search,
   Users,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from './Toast';
 import { AgentDrawer } from './AgentDrawer';
+import { QuickSearchModal } from './QuickSearchModal';
 
 const navItems = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
@@ -26,6 +28,7 @@ export function Layout() {
   const { showToast } = useToast();
   const navigate = useNavigate();
   const [agentOpen, setAgentOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
 
   async function handleLogout() {
     await logout();
@@ -38,6 +41,9 @@ export function Layout() {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'j') {
         e.preventDefault();
         setAgentOpen((v) => !v);
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchOpen((v) => !v);
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -82,6 +88,17 @@ export function Layout() {
           <div className="flex items-center gap-2.5 shrink-0">
             <button
               type="button"
+              onClick={() => setSearchOpen(true)}
+              title="Quick search (Ctrl+K)"
+              aria-label="Quick search"
+              className="quirky-btn-secondary inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer"
+            >
+              <Search className="w-3.5 h-3.5 text-slate-700" />
+              <span className="hidden lg:inline">Search</span>
+            </button>
+
+            <button
+              type="button"
               onClick={() => setAgentOpen(true)}
               title="Open CRM Agent (Ctrl+J)"
               className="quirky-btn-amber group inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-sm font-bold cursor-pointer"
@@ -116,6 +133,7 @@ export function Layout() {
       </main>
 
       <AgentDrawer open={agentOpen} onClose={() => setAgentOpen(false)} />
+      <QuickSearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
     </div>
   );
 }

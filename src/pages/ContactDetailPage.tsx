@@ -4,6 +4,7 @@ import {
   ArrowLeft,
   Briefcase,
   Building2,
+  Copy,
   Mail,
   Pencil,
   Phone,
@@ -198,19 +199,47 @@ export function ContactDetailPage() {
 
               <div className="mt-3 flex flex-wrap items-center gap-5 text-sm text-slate-600">
                 {contact.email && (
-                  <a
-                    href={`mailto:${contact.email}`}
-                    className="inline-flex items-center gap-1.5 hover:text-[#209dd7]"
-                  >
-                    <Mail className="w-4 h-4 text-slate-400" />
-                    <span>{contact.email}</span>
-                  </a>
+                  <div className="inline-flex items-center gap-1.5">
+                    <a
+                      href={`mailto:${contact.email}`}
+                      className="inline-flex items-center gap-1.5 hover:text-[#209dd7]"
+                    >
+                      <Mail className="w-4 h-4 text-slate-400" />
+                      <span>{contact.email}</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        void navigator.clipboard.writeText(contact.email ?? '');
+                        showToast('Copied email to clipboard');
+                      }}
+                      title="Copy email"
+                      aria-label="Copy email"
+                      className="p-1 rounded hover:bg-slate-100 text-slate-400 hover:text-slate-800 cursor-pointer"
+                    >
+                      <Copy className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
                 )}
                 {contact.phone && (
-                  <span className="inline-flex items-center gap-1.5">
-                    <Phone className="w-4 h-4 text-slate-400" />
-                    <span>{contact.phone}</span>
-                  </span>
+                  <div className="inline-flex items-center gap-1.5">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Phone className="w-4 h-4 text-slate-400" />
+                      <span>{contact.phone}</span>
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        void navigator.clipboard.writeText(contact.phone ?? '');
+                        showToast('Copied phone to clipboard');
+                      }}
+                      title="Copy phone"
+                      aria-label="Copy phone"
+                      className="p-1 rounded hover:bg-slate-100 text-slate-400 hover:text-slate-800 cursor-pointer"
+                    >
+                      <Copy className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
                 )}
               </div>
             </div>

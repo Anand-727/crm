@@ -403,6 +403,17 @@ export function OrganizationsPage() {
             />
           </div>
 
+          {form.name.trim() &&
+            organizations.some(
+              (o) =>
+                o.id !== editing?.id &&
+                o.name.trim().toLowerCase() === form.name.trim().toLowerCase()
+            ) && (
+              <p className="text-xs font-semibold text-amber-800 bg-[#ecad0a]/20 border border-[#ecad0a] rounded-md px-3 py-2">
+                An organization with this name already exists.
+              </p>
+            )}
+
           {formError && <p className="text-xs text-rose-600">{formError}</p>}
 
           <div className="flex justify-end gap-2 pt-2">
